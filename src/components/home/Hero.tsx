@@ -1,64 +1,95 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from '@/components/DecorativeGraphics';
 import { useCaketown } from '@/context/CaketownStore';
 
-const HERO_MEDIA = [
-  { type: 'video', src: '/bakery2.webm' },
-  { type: 'video', src: '/bakery.webm' },
-  {
-    type: 'image',
-    src: 'https://images.pexels.com/photos/18721993/pexels-photo-18721993.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1800',
-  },
+// ==========================================
+// 🎞️ HERO MEDIA (Place these in /public)
+// ==========================================
+const HERO_VIDEO = '/hero-bg.mp4';
+
+const FALLBACK_SLIDES = [
+  '/hero1.webp',
+  '/hero2.webp',
+  '/hero3.webp',
+  '/hero4.webp',
 ];
 
 export function Hero() {
   const { theme } = useCaketown();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  // Run fallback slideshow while video is loading or unavailable
   useEffect(() => {
+    if (videoReady) return;
     const timer = setInterval(() => {
-      setActiveIndex((current) => (current + 1) % HERO_MEDIA.length);
-    }, 5500);
+      setActiveSlide((current) => (current + 1) % FALLBACK_SLIDES.length);
+    }, 4500);
     return () => clearInterval(timer);
+  }, [videoReady]);
+
+  // Safely attempt autoplay; if blocked by browser/Low Power Mode, stay on slideshow
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        setVideoFailed(true);
+      });
+    }
   }, []);
 
   return (
     <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-caketown-black">
-      {/* Background Video / Media Layer */}
+      {/* Background Video & Fallback Slideshow Layer */}
       <div className="absolute inset-0 z-0">
-        {HERO_MEDIA.map((media, i) => {
-          const isActive = i === activeIndex;
+        {/* Layer 1: Instant Fallback Image Slideshow */}
+        {FALLBACK_SLIDES.map((src, i) => {
+          const isActive = i === activeSlide;
           return (
             <div
-              key={i}
+              key={src}
               className="absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out"
-              style={{ opacity: isActive ? 1 : 0, zIndex: isActive ? 10 : 0 }}
+              style={{ opacity: isActive ? 1 : 0, zIndex: isActive ? 5 : 0 }}
             >
-              {media.type === 'image' ? (
-                <img
-                  src={media.src}
-                  alt="Caketown Cafe Atmosphere"
-                  className="w-full h-full object-cover"
-                  style={{
-                    transform: isActive ? 'scale(1.08)' : 'scale(1)',
-                    transition: isActive ? 'transform 8s ease-out' : 'none',
-                  }}
-                />
-              ) : (
-                <video
-                  src={media.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              )}
+              <img
+                src={src}
+                alt={`Caketown Cafe Atmosphere ${i + 1}`}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                className="w-full h-full object-cover"
+                style={{
+                  transform: isActive ? 'scale(1.08)' : 'scale(1)',
+                  transition: isActive ? 'transform 7s ease-out' : 'none',
+                }}
+              />
             </div>
           );
         })}
+
+        {/* Layer 2: Hero Video (Fades in cleanly once actually playing) */}
+        {!videoFailed && (
+          <video
+            ref={videoRef}
+            src={HERO_VIDEO}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onPlaying={() => setVideoReady(true)}
+            onError={() => setVideoFailed(true)}
+            className={`absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-1000 ease-in-out ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
+
         {/* Multi-Stop Editorial Vignette */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75 z-20 pointer-events-none" />
       </div>
@@ -72,7 +103,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5  bg-white/10 backdrop-blur-md border border-white/15 mb-6"
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-white/10 backdrop-blur-md border border-white/15 mb-6"
         >
           <span
             className="w-2 h-2 rounded-full animate-pulse"
@@ -114,7 +145,7 @@ export function Hero() {
           <Link
             to="/menu"
             style={{ backgroundColor: theme.brandOrange }}
-            className="group inline-flex items-center justify-center gap-3  text-white px-12 py-3.5 sm:px-16 sm:py-4 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-caketown-black transition-all duration-300 shadow-2xl active:scale-95"
+            className="group inline-flex items-center justify-center gap-3 text-white px-12 py-3.5 sm:px-16 sm:py-4 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-caketown-black transition-all duration-300 shadow-2xl active:scale-95"
           >
             Explore Menu
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

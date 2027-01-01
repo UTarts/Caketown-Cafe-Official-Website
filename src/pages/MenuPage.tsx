@@ -59,14 +59,14 @@ export function MenuPage() {
             className="font-display font-black tracking-tighter leading-[0.9] text-caketown-black text-[15vw] sm:text-[10vw] lg:text-[7rem]"
           />
 
-          {/* Sleek Search Bar (Fixed z-index so Search Icon stays visible above backdrop-blur) */}
+          {/* Search Bar */}
           <div className="mt-8 max-w-md mx-auto relative">
             <Search className="w-4 h-4 text-caketown-black/55 absolute left-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Black Forest, Biscoff, Oreo Shake..."
+              placeholder="Search Cakes, Cookies, Breads, Shakes..."
               className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white/90 backdrop-blur-md border border-black/10 text-sm text-caketown-black placeholder:text-caketown-black/40 outline-none focus:border-caketown-orange shadow-sm"
             />
             {searchQuery && (
@@ -84,7 +84,7 @@ export function MenuPage() {
       {/* Main Menu Section */}
       <section className="pb-24 px-5 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
-          {/* 1. 3D Pop-Out Miniature Categories Navigation (Kept 100% As Is) */}
+          {/* 1. 3D Pop-Out Miniature Categories Navigation */}
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-16 pt-8">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id && !searchQuery.trim();
@@ -99,7 +99,7 @@ export function MenuPage() {
                   className="relative block pt-8 outline-none group"
                 >
                   <div
-                    className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-end justify-center pb-3 shadow-md transition-all duration-500 ease-out ${
+                    className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-end justify-center pb-2.5 px-1.5 shadow-md transition-all duration-500 ease-out ${
                       isActive
                         ? 'scale-110 shadow-xl opacity-100'
                         : 'scale-100 opacity-65 hover:opacity-100'
@@ -107,7 +107,7 @@ export function MenuPage() {
                     style={{ backgroundColor: cat.bgColor }}
                   >
                     <span
-                      className="font-display font-bold text-xs sm:text-sm tracking-wide"
+                      className="font-display font-bold text-[11px] sm:text-xs tracking-wide text-center leading-tight"
                       style={{ color: cat.textColor }}
                     >
                       {cat.label}
@@ -128,7 +128,7 @@ export function MenuPage() {
             })}
           </div>
 
-          {/* 2. Updated Sharp Architectural Product Grid */}
+          {/* 2. Sharp Architectural Product Grid */}
           <div className="min-h-[50vh]">
             <AnimatePresence mode="wait">
               <motion.div
@@ -188,7 +188,7 @@ export function MenuPage() {
         </div>
       </section>
 
-      {/* 3. Updated Sharp Architectural Product Detail Modal */}
+      {/* 3. Sharp Architectural Product Detail Modal */}
       <AnimatePresence>
         {selectedProduct && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">

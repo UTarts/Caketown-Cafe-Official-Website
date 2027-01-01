@@ -24,7 +24,7 @@ export function About() {
           />
           <Reveal delay={200}>
             <p className="mt-8 text-base sm:text-lg text-caketown-black/60 max-w-lg">
-              Caketown Cafe is a modern bakery and cafe where cakes, coffee and good times come together. Built for celebrations, cravings and everyday joy.
+              Caketown Cafe is a modern bakery and cafe in Pratapgarh where cakes, coffee and good times come together. Built for celebrations, cravings and everyday joy.
             </p>
           </Reveal>
         </div>
@@ -35,8 +35,8 @@ export function About() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <Reveal>
             <img
-              src="https://images.pexels.com/photos/5257641/pexels-photo-5257641.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200"
-              alt="Friends sharing cake and tea together"
+              src="/c1.webp"
+              alt="Caketown Cafe Outlet in Pratapgarh"
               loading="lazy"
               className="w-full h-[300px] sm:h-[400px] object-cover rounded-3xl"
             />
@@ -56,7 +56,7 @@ export function About() {
             </Reveal>
             <Reveal delay={160}>
               <p className="text-white/60 text-sm sm:text-base">
-                From the first cup of coffee to the last slice of cake, we believe every visit should feel like a small celebration.
+                From the first cup of coffee to the last slice of cake, we believe every visit should feel like a small celebration across our Chowk Bajaja, Bhangwa Chungi, and Ambedkar Chauraha outlets.
               </p>
             </Reveal>
           </div>
@@ -80,10 +80,10 @@ export function About() {
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: 'Cakes', img: 'https://images.pexels.com/photos/28402363/pexels-photo-28402363.jpeg?auto=compress&cs=tinysrgb&h=400&w=400' },
-              { label: 'Pastries', img: 'https://images.pexels.com/photos/14122678/pexels-photo-14122678.jpeg?auto=compress&cs=tinysrgb&h=400&w=400' },
-              { label: 'Desserts', img: 'https://images.pexels.com/photos/37418881/pexels-photo-37418881.jpeg?auto=compress&cs=tinysrgb&h=400&w=400' },
-              { label: 'Coffee', img: 'https://images.pexels.com/photos/15801079/pexels-photo-15801079.jpeg?auto=compress&cs=tinysrgb&h=400&w=400' },
+              { label: 'Cakes', img: '/5.webp' },
+              { label: 'Pastries', img: '/Black Forest Pastry (1).webp' },
+              { label: 'Desserts', img: '/Choco Chip Pudding.webp' },
+              { label: 'Coffee', img: '/Cappuccino (1).webp' },
             ].map((item, i) => (
               <Reveal key={item.label} delay={i * 80}>
                 <div className="group relative rounded-2xl overflow-hidden aspect-square">

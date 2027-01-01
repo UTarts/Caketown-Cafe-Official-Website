@@ -47,6 +47,10 @@ export function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
+      const text = encodeURIComponent(
+        `Hi Caketown Cafe!\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nMessage: ${form.message}`
+      );
+      window.open(`https://wa.me/919918100055?text=${text}`, '_blank', 'noopener,noreferrer');
       setSubmitted(true);
       setForm({ name: '', email: '', phone: '', message: '' });
     }
@@ -60,10 +64,10 @@ export function Contact() {
   };
 
   const contactOptions = [
-    { icon: Phone, label: 'Call', value: '+91 [phone]', href: 'tel:+91' },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us', href: 'https://wa.me/91' },
-    { icon: Instagram, label: 'Instagram', value: '@caketowncafe', href: 'https://instagram.com' },
-    { icon: Navigation, label: 'Directions', value: 'Find us', href: 'https://maps.google.com' },
+    { icon: Phone, label: 'Call', value: '+91 9918100055 / 57 / 66', href: 'tel:+919918100055' },
+    { icon: MessageCircle, label: 'WhatsApp', value: '+91 9918100055', href: 'https://wa.me/919918100055' },
+    { icon: Instagram, label: 'Instagram', value: '@caketownpbh', href: 'https://www.instagram.com/caketownpbh/' },
+    { icon: Navigation, label: 'Directions', value: 'Pratapgarh Outlets', href: 'https://maps.google.com/?q=Caketown+Cafe+Chowk+Bajaja+Pratapgarh' },
   ];
 
   return (
@@ -91,8 +95,8 @@ export function Contact() {
               <Reveal key={opt.label} delay={i * 80}>
                 <a
                   href={opt.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={opt.href.startsWith('http') ? '_blank' : undefined}
+                  rel={opt.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="group flex flex-col items-center text-center p-5 sm:p-6 rounded-2xl bg-caketown-cream hover:bg-caketown-peach/50 active:scale-95 transition-all duration-300"
                 >
                   <opt.icon className="w-7 h-7 text-caketown-orange mb-3" />
@@ -115,7 +119,7 @@ export function Contact() {
           </Reveal>
           <Reveal delay={80}>
             <p className="text-sm text-caketown-black/60 mb-8">
-              Questions, custom cake orders, or just saying hi — we'd love to hear from you.
+              Questions, custom cake orders, or just saying hi — send us a quick WhatsApp message right here.
             </p>
           </Reveal>
 
@@ -126,10 +130,10 @@ export function Contact() {
                   <Check className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-display font-bold text-caketown-black mb-2">
-                  Message sent!
+                  Ready on WhatsApp!
                 </h3>
                 <p className="text-sm text-caketown-black/60">
-                  Thank you for reaching out. We'll get back to you soon.
+                  Thank you for reaching out. Our team at Caketown Cafe will respond shortly.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
@@ -188,7 +192,7 @@ export function Contact() {
                     className={`w-full rounded-xl border px-4 py-3 text-sm bg-white outline-none transition-colors ${
                       errors.phone ? 'border-caketown-cherry' : 'border-caketown-black/10 focus:border-caketown-orange'
                     }`}
-                    placeholder="+91 [phone number]"
+                    placeholder="+91 98765 43210"
                   />
                   {errors.phone && <p className="text-xs text-caketown-cherry mt-1">{errors.phone}</p>}
                 </div>
@@ -214,7 +218,7 @@ export function Contact() {
                   type="submit"
                   className="group inline-flex items-center gap-2 rounded-full bg-caketown-orange text-white px-7 py-3.5 text-sm font-semibold shadow-lg shadow-caketown-orange/20 hover:bg-caketown-orange-dark transition-all duration-300 active:scale-95"
                 >
-                  Send Message
+                  Send via WhatsApp
                   <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </button>
               </form>

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from './DecorativeGraphics';
 import { Reveal } from './Reveal';
 
 const footerNav = [
@@ -12,7 +11,6 @@ const footerNav = [
   { label: 'Contact', path: '/contact' },
 ];
 
-// Clean, scalable SVG Icons for the footer
 const InstagramIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -89,33 +87,26 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Sister brand */}
+          {/* Sister brand (website unlinked until official domain launches) */}
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/40 mb-5">
               Also From The Group
             </p>
             <div className="flex items-start gap-4 mb-3">
-              {/* White circular frame for the logo */}
               <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shrink-0 shadow-lg p-2 mt-1">
-                <img 
-                  src="/bandhan1.webp" 
-                  alt="Bandhan Sweets Logo" 
+                <img
+                  src="/bandhan1.webp"
+                  alt="Bandhan Sweets Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
               <div className="flex flex-col">
-                <a 
-                  href="https://bandhansweets.pages.dev/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-lg font-display font-bold text-white hover:text-caketown-orange transition-colors leading-tight"
-                >
+                <span className="text-lg font-display font-bold text-white leading-tight">
                   Bandhan Sweets and Restaurant
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-                <a 
-                  href="https://www.instagram.com/bandhansweets/" 
-                  target="_blank" 
+                </span>
+                <a
+                  href="https://www.instagram.com/bandhansweets/"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-caketown-orange transition-colors mt-2"
                 >

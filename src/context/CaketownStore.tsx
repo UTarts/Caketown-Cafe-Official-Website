@@ -38,6 +38,33 @@ export const INITIAL_CATEGORIES: CategoryConfig[] = [
     ambience: '#FFF7EE',
   },
   {
+    id: 'bakery',
+    label: 'Bakery',
+    tag: 'Breads & Buns',
+    bgColor: '#B86B35',
+    textColor: '#FFFFFF',
+    image: '/bakeryy.webp',
+    ambience: '#FDF6EF',
+  },
+  {
+    id: 'savouries',
+    label: 'Savouries',
+    tag: 'Namkeen & Snacks',
+    bgColor: '#2E6F40',
+    textColor: '#FFFFFF',
+    image: '/snackss.webp',
+    ambience: '#F3F8F4',
+  },
+  {
+    id: 'cookies',
+    label: 'Cookies & Muffins',
+    tag: 'Baked Fresh',
+    bgColor: '#6D3B24',
+    textColor: '#FFFFFF',
+    image: '/cookiee.webp',
+    ambience: '#FAF4F0',
+  },
+  {
     id: 'pastries',
     label: 'Pastries',
     tag: 'Fresh Slices',
@@ -82,6 +109,7 @@ export const INITIAL_CATEGORIES: CategoryConfig[] = [
     image: '/donut.webp',
     ambience: '#FFF3E8',
   },
+  
 ];
 
 export const INITIAL_THEME: SiteThemeConfig = {
@@ -122,17 +150,17 @@ const CaketownContext = createContext<CaketownContextType | null>(null);
 
 export function CaketownProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<MenuItem[]>(() => {
-    const saved = localStorage.getItem('ct_menu_items');
+    const saved = localStorage.getItem('ct_menu_items_v2');
     return saved ? JSON.parse(saved) : initialMenu;
   });
 
   const [categories, setCategories] = useState<CategoryConfig[]>(() => {
-    const saved = localStorage.getItem('ct_categories');
+    const saved = localStorage.getItem('ct_categories_v4');
     return saved ? JSON.parse(saved) : INITIAL_CATEGORIES;
   });
 
   const [locationsList, setLocationsList] = useState<Location[]>(() => {
-    const saved = localStorage.getItem('ct_locations');
+    const saved = localStorage.getItem('ct_locations_v3_v2');
     return saved ? JSON.parse(saved) : initialLocations;
   });
 
@@ -142,7 +170,7 @@ export function CaketownProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [galleryList, setGalleryList] = useState<GalleryImage[]>(() => {
-    const saved = localStorage.getItem('ct_gallery');
+    const saved = localStorage.getItem('ct_gallery_v2');
     return saved ? JSON.parse(saved) : initialGallery;
   });
 
@@ -167,15 +195,15 @@ export function CaketownProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
-    localStorage.setItem('ct_menu_items', JSON.stringify(items));
+    localStorage.setItem('ct_menu_items_v2', JSON.stringify(items));
   }, [items]);
 
   useEffect(() => {
-    localStorage.setItem('ct_categories', JSON.stringify(categories));
+    localStorage.setItem('ct_categories_v4', JSON.stringify(categories));
   }, [categories]);
 
   useEffect(() => {
-    localStorage.setItem('ct_locations', JSON.stringify(locationsList));
+    localStorage.setItem('ct_locations_v3_v2', JSON.stringify(locationsList));
   }, [locationsList]);
 
   useEffect(() => {
@@ -183,7 +211,7 @@ export function CaketownProvider({ children }: { children: React.ReactNode }) {
   }, [offersList]);
 
   useEffect(() => {
-    localStorage.setItem('ct_gallery', JSON.stringify(galleryList));
+    localStorage.setItem('ct_gallery_v2', JSON.stringify(galleryList));
   }, [galleryList]);
 
   useEffect(() => {
@@ -220,11 +248,11 @@ export function CaketownProvider({ children }: { children: React.ReactNode }) {
   const updateGallery = (imgs: GalleryImage[]) => setGalleryList(imgs);
 
   const resetAllToDefaults = () => {
-    localStorage.removeItem('ct_menu_items');
-    localStorage.removeItem('ct_categories');
-    localStorage.removeItem('ct_locations');
+    localStorage.removeItem('ct_menu_items_v2');
+    localStorage.removeItem('ct_categories_v4');
+    localStorage.removeItem('ct_locations_v3_v2');
     localStorage.removeItem('ct_offers');
-    localStorage.removeItem('ct_gallery');
+    localStorage.removeItem('ct_gallery_v2');
     localStorage.removeItem('ct_theme');
     localStorage.removeItem('ct_featured_ids');
     setItems(initialMenu);

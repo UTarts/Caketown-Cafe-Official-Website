@@ -41,8 +41,8 @@ export function Craving() {
           </Link>
         </div>
 
-        {/* 6-Column 3D Pop-Out Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-16 lg:gap-x-6 lg:gap-y-0 mt-12">
+        {/* Centered 3D Pop-Out Flex Grid */}
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-12 sm:gap-x-6 lg:gap-x-6 lg:gap-y-8 mt-12">
           {categories.map((cat) => (
             <motion.div
               key={cat.id}
@@ -50,6 +50,7 @@ export function Craving() {
               whileHover="hover"
               whileTap="hover"
               animate="rest"
+              className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(16.666%-1.25rem)]"
             >
               <Link
                 to={`/menu?cat=${cat.id}`}
@@ -63,13 +64,13 @@ export function Craving() {
                   style={{ backgroundColor: cat.bgColor }}
                 >
                   <h3
-                    className="font-display font-bold text-lg lg:text-xl tracking-tight"
+                    className="font-display font-bold text-lg lg:text-xl tracking-tight text-center px-2"
                     style={{ color: cat.textColor }}
                   >
                     {cat.label}
                   </h3>
                   <span
-                    className="text-[10px] font-semibold tracking-widest uppercase opacity-65 mt-0.5"
+                    className="text-[10px] font-semibold tracking-widest uppercase opacity-65 mt-0.5 text-center px-2"
                     style={{ color: cat.textColor }}
                   >
                     {cat.tag}

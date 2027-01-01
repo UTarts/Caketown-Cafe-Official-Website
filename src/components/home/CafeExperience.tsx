@@ -12,11 +12,6 @@ const MEDIA_PLAYLIST = [
     src: '/bakery2.webm' 
   },
   { 
-    type: 'video', 
-    // Example placeholder video - replace with a direct link to your raw .mp4 or .webm file
-    src: "/bakery.webm" 
-  },
-  { 
     type: 'image', 
     src: 'https://images.pexels.com/photos/18721993/pexels-photo-18721993.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1800' 
   }

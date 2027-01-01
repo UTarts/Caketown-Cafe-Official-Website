@@ -2,15 +2,36 @@ import { useEffect, useState } from 'react';
 import { Reveal } from '@/components/Reveal';
 import { AnimatedHeading } from '@/components/AnimatedHeading';
 import { locations } from '@/data/locations';
-import { MapPin, Clock, Phone, Navigation } from 'lucide-react';
+import { MapPin, Clock, Phone, Navigation, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export function Locations() {
   const [activeId, setActiveId] = useState(locations[0].id);
+  const [slideIndex, setSlideIndex] = useState(0);
+
   const active = locations.find((l) => l.id === activeId) ?? locations[0];
+  const slides =
+    active.images && active.images.length > 0 ? active.images : [active.image];
 
   useEffect(() => {
     document.title = 'Caketown Cafe Locations';
   }, []);
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [activeId]);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % slides.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [slides.length, activeId]);
+
+  const handlePrev = () =>
+    setSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  const handleNext = () =>
+    setSlideIndex((prev) => (prev + 1) % slides.length);
 
   return (
     <>
@@ -70,12 +91,65 @@ export function Locations() {
             {/* Detail card */}
             <Reveal delay={100}>
               <div className="lg:sticky lg:top-24 rounded-3xl overflow-hidden shadow-xl">
-                <img
-                  src={active.image}
-                  alt={active.name}
-                  loading="lazy"
-                  className="w-full h-[280px] sm:h-[350px] object-cover"
-                />
+                <div className="relative w-full h-[280px] sm:h-[380px] overflow-hidden bg-caketown-black group">
+                  {slides.map((src, i) => {
+                    const isCurrent = i === slideIndex;
+                    return (
+                      <img
+                        key={`${active.id}-${src}`}
+                        src={src}
+                        alt={`${active.name} — view ${i + 1}`}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out ${
+                          isCurrent ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'
+                        }`}
+                      />
+                    );
+                  })}
+
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent z-20 pointer-events-none" />
+
+                  {slides.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Previous branch photo"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/45 backdrop-blur-sm text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-caketown-orange transition-all duration-300"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Next branch photo"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/45 backdrop-blur-sm text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-caketown-orange transition-all duration-300"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+
+                      {/* Slide Indicator Bars */}
+                      <div className="absolute bottom-4 inset-x-5 z-20 flex items-center gap-1.5">
+                        {slides.map((_, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => setSlideIndex(i)}
+                            aria-label={`View photo ${i + 1}`}
+                            className="h-1 flex-1 bg-white/35 overflow-hidden transition-all"
+                          >
+                            <span
+                              className={`block h-full bg-white transition-all duration-500 ${
+                                i === slideIndex ? 'w-full' : 'w-0'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+
                 <div className="p-6 sm:p-8 bg-caketown-cream">
                   <h3 className="text-2xl sm:text-3xl font-display font-bold text-caketown-black mb-4">
                     {active.name}
