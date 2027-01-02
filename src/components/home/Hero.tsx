@@ -10,10 +10,10 @@ import { useCaketown } from '@/context/CaketownStore';
 const HERO_VIDEO = '/hero-bg.mp4';
 
 const FALLBACK_SLIDES = [
-  '/hero1.webp',
-  '/hero2.webp',
-  '/hero3.webp',
-  '/hero4.webp',
+  '/b2.webp',
+  '/c1.webp',
+  '/a1.webp',
+  '/c3.webp',
 ];
 
 type NetworkConnection = {
